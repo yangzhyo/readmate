@@ -51,10 +51,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     // MARK: - 触发链路
 
-    @objc private func explainSelectionNow() {
-        performCaptureAndExplain()
-    }
-
     private func performCaptureAndExplain() {
         triggerIcon.hide()
         let mouse = NSEvent.mouseLocation
@@ -166,10 +162,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         toggle.target = self
         toggle.state = enabled ? .on : .off
         menu.addItem(toggle)
-
-        let explainNow = NSMenuItem(title: "解释当前选中", action: #selector(explainSelectionNow), keyEquivalent: "")
-        explainNow.target = self
-        menu.addItem(explainNow)
 
         if !AXIsProcessTrusted() {
             let warn = NSMenuItem(title: "⚠︎ 需要辅助功能权限", action: #selector(openAccessibilitySettings), keyEquivalent: "")
