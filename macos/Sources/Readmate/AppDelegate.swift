@@ -151,7 +151,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func setupStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = ParrotSprite.template
+        item.button?.image = MenuBarIcon.image
+        item.button?.appearsDisabled = !enabled
         let menu = NSMenu()
         menu.delegate = self
         item.menu = menu
@@ -195,6 +196,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func toggleEnabled() {
         enabled.toggle()
+        statusItem?.button?.appearsDisabled = !enabled
         if !enabled {
             triggerIcon.hide()
             cancelAndClose()
